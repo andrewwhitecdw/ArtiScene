@@ -78,7 +78,7 @@ def app_fn(
     image,
     labels,
     box_threshold,
-    text_threhsold,
+    text_threshold,
 ):
     labels = labels.split("\n")
     labels = [label if label.endswith(".") else label + "." for label in labels]
@@ -91,7 +91,7 @@ def app_fn(
         outputs,
         inputs.input_ids,
         box_threshold=box_threshold,
-        text_threshold=text_threhsold,
+        text_threshold=text_threshold,
         target_sizes=[image.size[::-1]]
     )[0]
 
