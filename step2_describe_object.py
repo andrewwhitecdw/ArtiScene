@@ -10,8 +10,6 @@ from PIL import Image
 import torch
 from openai import OpenAI
 import base64
-import requests
-import matplotlib as mpl
 import json
 import re
 import jinja2
