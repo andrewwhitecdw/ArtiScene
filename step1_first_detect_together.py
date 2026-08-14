@@ -489,7 +489,7 @@ if __name__=="__main__":
     
     if args.scene_category is None:
         f=open(os.path.join(save_dir, 'category.txt'),'r')
-        args.scene_category=f.readline()
+        args.scene_category=f.readline().rstrip()
         args.scene_category=args.scene_category.split('style ')[-1]
     if args.scene_category+'_furnitures.txt' in os.listdir('common_objects_scenes'):
         f=open(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), 'r')
