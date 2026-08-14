@@ -1,17 +1,13 @@
 import time
 start1=time.time()
 from PIL import Image
-import requests
 import numpy as np
 import json
 import argparse
-import sys
 import os
 import cv2
 from sklearn.neighbors import NearestNeighbors
 from transformers import pipeline
-import matplotlib.pyplot as plt
-import matplotlib.patches as patches
 import random
 
 
