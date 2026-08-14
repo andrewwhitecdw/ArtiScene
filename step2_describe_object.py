@@ -4,7 +4,6 @@ import argparse
 import shutil
 import matplotlib.pyplot as plt
 import numpy as np
-from torchvision import transforms
 import os
 from PIL import Image
 import torch
