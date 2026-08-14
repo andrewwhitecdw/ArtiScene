@@ -19,7 +19,6 @@ from openai import OpenAI
 import json
 import re
 import base64
-import requests
 import jinja2
 import shutil
 import random
