@@ -223,7 +223,6 @@ odise=0.1=pypi_0
 omegaconf=2.1.1=pypi_0
 open-clip-torch=2.0.2=pypi_0
 openai=1.60.2=pypi_0
-opencv-python=4.6.0.66=pypi_0
 opencv-python-headless=4.11.0.86=pypi_0
 openexr=3.3.2=pypi_0
 openh264=2.3.1=hcb278e6_2
