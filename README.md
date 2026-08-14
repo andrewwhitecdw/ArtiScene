@@ -84,7 +84,7 @@ python step4_pix2gestalt.py --input_folder $SCENE_NAME
 python step4_pick_inpainted.py --root_dir . --folders $SCENE_NAME
  ~~~
 
-If you decide to skip this step (pix2gestalt), please place the segementaion rgb images with description json files in the same format as the outputs of running this step. You could do so by:
+If you decide to skip this step (pix2gestalt), please place the segmentation rgb images with description json files in the same format as the outputs of running this step. You could do so by:
 ~~~
 cd $SCENE_NAME
 mkdir for_image_text23d
