@@ -76,7 +76,7 @@ python step3_depth_bbox_pipeline.py --erosion_kernel 5 --input_image $SCENE_NAME
 python step3_depth_bbox_pipeline.py --erosion_kernel 5 --input_image $SCENE_NAME/inpainted_together_2.png  --output_name furnitures_erode_5.ply --mask_folders furnitures_seg_together_merged_2
  ~~~
 ### Step 4
-Now you can open the small_objects_erode_5.ply and furnitures_erode_5.ply files with your point cloud visualizer to see if the 3D point clouds are reasonable. If the overall point clouds tilts, consider adjust ''scale'' in args.
+Now you can open the small_objects_erode_5.ply and furnitures_erode_5.ply files with your point cloud visualizer to see if the 3D point clouds are reasonable. If the overall point clouds tilt, consider adjusting ''scale'' in args.
 This step is optional. If most objects are not occluded, this step is not that necessary.
  ~~~
 python step4_pix2gestalt.py --input_folder $SCENE_NAME
