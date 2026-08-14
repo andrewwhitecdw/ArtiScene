@@ -183,7 +183,7 @@ if __name__=="__main__":
         mask_dir=os.path.join(input_dir, mask_folder) # input_filename+'_mask')
         mask_files+=sorted([os.path.join(mask_dir, i) for i in os.listdir(mask_dir) if 'png' in i])
 
-    mask_colors=np.random.randint(0,high=255,size=(50,3))
+    mask_colors=np.random.randint(0,high=255,size=(len(mask_files),3))
     masks=[]
     if args.erosion_kernel>0:
         kernel = np.ones((args.erosion_kernel, args.erosion_kernel), np.uint8) 
