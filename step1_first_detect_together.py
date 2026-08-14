@@ -7,7 +7,6 @@ import os
 from transformers import GroundingDinoForObjectDetection, AutoProcessor
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
-import PIL
 from PIL import Image
 import cv2
 import sys
@@ -19,7 +18,6 @@ from openai import OpenAI
 import json
 import re
 import base64
-import requests
 import jinja2
 import shutil
 import random
