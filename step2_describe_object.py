@@ -2,16 +2,12 @@ import time
 start1=time.time()
 import argparse
 import shutil
-import matplotlib.pyplot as plt
 import numpy as np
-from torchvision import transforms
 import os
 from PIL import Image
 import torch
 from openai import OpenAI
 import base64
-import requests
-import matplotlib as mpl
 import json
 import re
 import jinja2
