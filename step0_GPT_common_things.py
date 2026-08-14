@@ -11,7 +11,17 @@ import PIL
 from PIL import Image
 import cv2
 import sys
-sys.path.insert(0, '/home/zg45/Inpaint-Anything')
+_INPAINT_ANYTHING_PATH = os.environ.get('INPAINT_ANYTHING_PATH')
+if _INPAINT_ANYTHING_PATH is None:
+    _INPAINT_ANYTHING_PATH = os.path.normpath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Inpaint-Anything')
+    )
+if not os.path.isdir(_INPAINT_ANYTHING_PATH):
+    raise FileNotFoundError(
+        f"Inpaint-Anything directory not found at {_INPAINT_ANYTHING_PATH!r}. "
+        "Set the INPAINT_ANYTHING_PATH environment variable to the correct location."
+    )
+sys.path.insert(0, _INPAINT_ANYTHING_PATH)
 from lama_inpaint import inpaint_img_with_lama
 from utils import load_img_to_array, save_array_to_img
 from segment_anything import build_sam, SamPredictor 
