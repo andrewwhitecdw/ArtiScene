@@ -209,7 +209,6 @@ if __name__=="__main__":
                         {
                             "type": "text",
                             "text": f"Here is the CROPPED image to show the {segment_name} that needs a caption:",
-                            "detail":"low"
                         },
                         {
                             "type": "image_url",
