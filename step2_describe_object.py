@@ -71,6 +71,37 @@ def encode_image(image_path):
   with open(image_path, "rb") as image_file:
     return base64.b64encode(image_file.read()).decode('utf-8')
 
+def build_segment_messages(prompt, base64_base_image, base64_cropped_image, segment_name):
+    return [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": prompt,
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{base64_base_image}",
+                        "detail": "low",
+                    },
+                },
+                {
+                    "type": "text",
+                    "text": f"Here is the CROPPED image to show the {segment_name} that needs a caption:",
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{base64_cropped_image}",
+                        "detail": "low",
+                    },
+                },
+            ],
+        }
+    ]
+
 def process_json_dict(json_dict):
     processed_dict = {}
     for segment_id, data in json_dict.items():
@@ -191,36 +222,12 @@ if __name__=="__main__":
             base64_cropped_image = encode_image(segment_path)
             prompt = template_rotate4.render(scene=scene_description)
     
-            messages = [
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": prompt,
-                        },
-                        {
-                            "type": "image_url",
-                            "image_url": {
-                                "url": f"data:image/jpeg;base64,{base64_base_image}",
-                                "detail":"low"
-                            },
-                        },
-                        {
-                            "type": "text",
-                            "text": f"Here is the CROPPED image to show the {segment_name} that needs a caption:",
-                            "detail":"low"
-                        },
-                        {
-                            "type": "image_url",
-                            "image_url": {
-                                "url": f"data:image/jpeg;base64,{base64_cropped_image}",
-                                "detail":"low"
-                            },
-                        },
-                    ],
-                }
-            ]
+            messages = build_segment_messages(
+                prompt,
+                base64_base_image,
+                base64_cropped_image,
+                segment_name,
+            )
     
             response = client.chat.completions.create(
                 model="gpt-4o",
