@@ -34,11 +34,11 @@ def seed_everything(seed: int):
     os.environ['PYTHONHASHSEED'] = str(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed(seed)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = True
-    
-seed_everything(SEED)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = True
+
 
 api_key = os.getenv("OPENAI_API_KEY")
 
@@ -112,6 +112,7 @@ def ask_scene_furnitures(scene):
 
 time1=time.time()-start1
 if __name__=="__main__": 
+    seed_everything(SEED)
     start2=time.time()
     parser = argparse.ArgumentParser()
     parser.add_argument('--scene_category', type=str, default='chinese bedroom', help='Used to ask GPT about extra furnitures and small objects')
