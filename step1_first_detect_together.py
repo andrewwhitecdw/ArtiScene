@@ -531,8 +531,9 @@ if __name__=="__main__":
         f.write(small_objects)
         print('GPT asked small_objects', small_objects)
 
-    if 'GPT_detected_furnitures_'+suffix+'.txt' in os.listdir(save_dir):
-        f=open(os.path.join(save_dir, 'GPT_detected_furnitures.txt'), 'r')
+    extra_furnitures_file='GPT_detected_extra_furnitures_'+suffix+'.txt'
+    if extra_furnitures_file in os.listdir(save_dir):
+        f=open(os.path.join(save_dir, extra_furnitures_file), 'r')
         extra_furnitures=f.readline()
         print('loaded extra_furnitures', extra_furnitures)
     else:
@@ -547,7 +548,7 @@ if __name__=="__main__":
                 count[n]+=1
         sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
         extra_furnitures=','.join(sorted_count)
-        f=open(os.path.join(save_dir, 'GPT_detected_extra_furnitures_'+suffix+'.txt'), 'w')
+        f=open(os.path.join(save_dir, extra_furnitures_file), 'w')
         f.write(extra_furnitures)
         print('GPT asked extra_furnitures', extra_furnitures)
         
