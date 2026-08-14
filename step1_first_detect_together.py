@@ -435,11 +435,7 @@ def detect(args, mode_list):
         # Add the patch to the Axes
         ax.add_patch(rect)
         print('[bbox]', i, label, 'before parsing')
-        # label=parse_label(label, all_multi_words_list)
-        # print('[bbox]', i, label, 'after parsing')
         if save:
-            # for mode, (objects_list, multi_words_list) in mode_list.items():
-            #     if True: #label in objects_list:
             Image.fromarray(blank).save(os.path.join(save_dir, 'all_bbox_'+suffix, idx+'_'+label+'.png'))
             cropped_image.save(os.path.join(save_dir, 'all_cropped_'+suffix, idx+'_'+label+'.png'))
     
@@ -461,10 +457,7 @@ def detect(args, mode_list):
         h=down-up
         cropped_image=image_np[up:down,left:right]*mask[up:down,left:right][:,:,None]
         cropped_image=Image.fromarray(cropped_image.astype('uint8'))
-        # label=parse_label(label, all_multi_words_list)
         if save:
-            # for mode, (objects_list, multi_words_list) in mode_list.items():
-            #     if True: #label in objects_list:
             Image.fromarray((mask*255).astype('uint8')).save(os.path.join(save_dir,'all_seg_'+suffix,idx+'_'+label+'.png'))
             Image.fromarray((mask[up:down,left:right]*255).astype('uint8')).save(\
                 os.path.join(save_dir,'all_cropped_seg_'+suffix,idx+'_'+label+'.png'))
