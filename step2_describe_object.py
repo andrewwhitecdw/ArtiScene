@@ -189,7 +189,7 @@ if __name__=="__main__":
         try:
             base64_base_image = encode_image(args.image_path)
             base64_cropped_image = encode_image(segment_path)
-            prompt = template_rotate4.render(scene=scene_description)
+            prompt = template_rotate4.render(scene_description=scene_description)
     
             messages = [
                 {
