@@ -130,8 +130,8 @@ if __name__=="__main__":
     sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
     print(sorted_count)
     furnitures=','.join(sorted_count)
-    f=open(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), 'w')
-    f.write(furnitures)
+    with open(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), 'w') as f:
+        f.write(furnitures)
     
     count={}
     for i in range(10):
@@ -145,8 +145,8 @@ if __name__=="__main__":
     sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
     print(sorted_count)
     small_objects=','.join(sorted_count)
-    f=open(os.path.join('common_objects_scenes', args.scene_category+'_small_objects.txt'), 'w')
-    f.write(small_objects)
+    with open(os.path.join('common_objects_scenes', args.scene_category+'_small_objects.txt'), 'w') as f:
+        f.write(small_objects)
 
     print('furnitures,',furnitures)
     print('small_objects',small_objects)
