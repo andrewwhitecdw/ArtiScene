@@ -154,4 +154,3 @@ if __name__=="__main__":
     with open(os.path.join('common_objects_scenes', args.scene_category+'_time.txt'), 'w') as f:
         f.write(str(time1+time2))
     print('time1', time1, 'time2', time2)
-    start2=time2
