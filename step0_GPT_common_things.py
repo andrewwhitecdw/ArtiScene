@@ -121,7 +121,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_furnitures(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=[n.strip().strip('.') for n in reply.split(',') if n.strip()]
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
@@ -136,7 +136,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_small_objects(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=[n.strip().strip('.') for n in reply.split(',') if n.strip()]
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
