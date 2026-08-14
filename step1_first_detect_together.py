@@ -476,7 +476,17 @@ if __name__=="__main__":
     start2=time.time()
     parser = argparse.ArgumentParser()
     parser.add_argument('--kernel_size', type=int, default=19)
-    parser.add_argument('--inpaint', type=bool, default=True)
+    def str2bool(v):
+        if isinstance(v, bool):
+            return v
+        if v.lower() in ('yes', 'true', 't', 'y', '1'):
+            return True
+        elif v.lower() in ('no', 'false', 'f', 'n', '0'):
+            return False
+        else:
+            raise argparse.ArgumentTypeError('Boolean value expected.')
+
+    parser.add_argument('--inpaint', type=str2bool, nargs='?', const=True, default=True)
     parser.add_argument('--image_path', type=str, help='description for option1')
     parser.add_argument('--suffix', type=str, default='')
     parser.add_argument('--scene_category', type=str, default=None, help='Used to ask GPT about extra furnitures and small objects')
