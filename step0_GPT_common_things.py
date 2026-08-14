@@ -110,6 +110,15 @@ def ask_scene_furnitures(scene):
     # print(response.choices[0].message.content)
     return response.choices[0].message.content
 
+def _parse_comma_list(reply):
+    reply = reply.strip()
+    if reply.endswith('.'):
+        reply = reply[:-1]
+    if not reply:
+        return []
+    return [name.strip() for name in reply.split(',') if name.strip()]
+
+
 time1=time.time()-start1
 if __name__=="__main__": 
     start2=time.time()
@@ -121,7 +130,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_furnitures(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=_parse_comma_list(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
@@ -136,7 +145,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_small_objects(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=_parse_comma_list(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
