@@ -181,7 +181,7 @@ if __name__=="__main__":
     mask_files=[]
     for mask_folder in args.mask_folders.split(','):
         mask_dir=os.path.join(input_dir, mask_folder) # input_filename+'_mask')
-        mask_files+=sorted([os.path.join(mask_dir, i) for i in os.listdir(mask_dir) if 'png' in i])
+        mask_files+=sorted([os.path.join(mask_dir, i) for i in os.listdir(mask_dir) if i.lower().endswith('.png')])
 
     mask_colors=np.random.randint(0,high=255,size=(50,3))
     masks=[]
