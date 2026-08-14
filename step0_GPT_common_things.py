@@ -40,6 +40,11 @@ def seed_everything(seed: int):
     
 seed_everything(SEED)
 
+def _write_text(path, text):
+    with open(path, "w") as f:
+        f.write(text)
+
+
 api_key = os.getenv("OPENAI_API_KEY")
 
 client = OpenAI(api_key=api_key)
@@ -130,8 +135,7 @@ if __name__=="__main__":
     sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
     print(sorted_count)
     furnitures=','.join(sorted_count)
-    f=open(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), 'w')
-    f.write(furnitures)
+    _write_text(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), furnitures)
     
     count={}
     for i in range(10):
@@ -145,8 +149,7 @@ if __name__=="__main__":
     sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
     print(sorted_count)
     small_objects=','.join(sorted_count)
-    f=open(os.path.join('common_objects_scenes', args.scene_category+'_small_objects.txt'), 'w')
-    f.write(small_objects)
+    _write_text(os.path.join('common_objects_scenes', args.scene_category+'_small_objects.txt'), small_objects)
 
     print('furnitures,',furnitures)
     print('small_objects',small_objects)
