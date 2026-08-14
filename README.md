@@ -18,7 +18,7 @@
 
 ## 💪 Getting started
  ~~~
-git clone https://gitlab-master.nvidia.com/zeqig/artiscene.git
+git clone https://github.com/artiscene-cvpr/artiscene.git
 conda create --name artiscene python=3.10
 conda activate artiscene
 pip install -r requirements.txt
