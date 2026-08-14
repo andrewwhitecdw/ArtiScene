@@ -87,7 +87,6 @@ numpy==1.23.0
 omegaconf==2.1.1
 open-clip-torch==2.0.2
 openai==1.60.2
-opencv-python==4.6.0.66
 opencv-python-headless==4.11.0.86
 OpenEXR==3.3.2
 opt_einsum==3.4.0
