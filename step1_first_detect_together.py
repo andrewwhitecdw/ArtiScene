@@ -122,11 +122,10 @@ def filter_masks(masks, outs):
             # print(outs[i][1], outs[j][1])
             comp=mask_images[j] #comp should always be the larger one
             intersection = curr.logical_and(comp)
-            intersection_curr = intersection.logical_and(curr)
             # if the overlap between the smaller one and the larger one is greater than 80% of 
             # the smaller one, omit the smaller one
             # the overlap is calculated by seg, not bbox!
-            if intersection_curr.int().sum()/curr.int().sum()>0.8:
+            if intersection.int().sum()/curr.int().sum()>0.8:
                 print('test',i, outs[i][1],'covered by', j, outs[j][1])
                 coord_comp =outs[j][0]
                 left_comp,up_comp,right_comp,down_comp=coord_comp
