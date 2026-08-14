@@ -44,6 +44,12 @@ api_key = os.getenv("OPENAI_API_KEY")
 
 client = OpenAI(api_key=api_key)
 
+def parse_categories(reply):
+    reply = reply.strip()
+    if reply.endswith('.'):
+        reply = reply[:-1]
+    return [x.strip() for x in reply.split(',') if x.strip()]
+
 def ask_scene_small_objects(scene):
     template_scene_small_objects = jinja2.Template(
         r"""
@@ -121,7 +127,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_furnitures(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=parse_categories(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
@@ -136,7 +142,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_small_objects(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=parse_categories(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
