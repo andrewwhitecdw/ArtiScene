@@ -111,6 +111,13 @@ def ask_scene_furnitures(scene):
     return response.choices[0].message.content
 
 time1=time.time()-start1
+
+
+def parse_llm_comma_list(reply):
+    """Parse a comma-separated list from the LLM, tolerating missing trailing punctuation."""
+    return [n.strip().rstrip('.').strip() for n in reply.strip().split(',') if n.strip()]
+
+
 if __name__=="__main__": 
     start2=time.time()
     parser = argparse.ArgumentParser()
@@ -121,7 +128,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_furnitures(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=parse_llm_comma_list(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
@@ -136,7 +143,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_small_objects(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=parse_llm_comma_list(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
