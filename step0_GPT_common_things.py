@@ -110,6 +110,10 @@ def ask_scene_furnitures(scene):
     # print(response.choices[0].message.content)
     return response.choices[0].message.content
 
+def _save_text(path, text):
+    with open(path, 'w') as f:
+        f.write(text)
+
 time1=time.time()-start1
 if __name__=="__main__": 
     start2=time.time()
@@ -130,8 +134,7 @@ if __name__=="__main__":
     sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
     print(sorted_count)
     furnitures=','.join(sorted_count)
-    f=open(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), 'w')
-    f.write(furnitures)
+    _save_text(os.path.join('common_objects_scenes', args.scene_category+'_furnitures.txt'), furnitures)
     
     count={}
     for i in range(10):
@@ -145,8 +148,7 @@ if __name__=="__main__":
     sorted_count={k: v for k, v in sorted(count.items(), key=lambda item: -item[1])[:20]}
     print(sorted_count)
     small_objects=','.join(sorted_count)
-    f=open(os.path.join('common_objects_scenes', args.scene_category+'_small_objects.txt'), 'w')
-    f.write(small_objects)
+    _save_text(os.path.join('common_objects_scenes', args.scene_category+'_small_objects.txt'), small_objects)
 
     print('furnitures,',furnitures)
     print('small_objects',small_objects)
