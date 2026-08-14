@@ -138,18 +138,18 @@ def generate_pointcloud_method4(rgb_file,depth_file,ply_file,masks,mask_colors, 
 
     file = open(ply_file,"w")
     file.write('''ply
-        format ascii 1.0
-        element vertex %d
-        property float x
-        property float y
-        property float z
-        property uchar red
-        property uchar green
-        property uchar blue
-        property uchar alpha
-        end_header
-        %s
-        '''%(len(points),"".join(points)))
+format ascii 1.0
+element vertex %d
+property float x
+property float y
+property float z
+property uchar red
+property uchar green
+property uchar blue
+property uchar alpha
+end_header
+%s
+'''%(len(points),"".join(points)))
     file.close()
     with open(ply_file.replace('.ply', '.json'),'w') as f:
         json.dump(data, f, indent=4)
