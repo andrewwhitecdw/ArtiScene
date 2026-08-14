@@ -592,7 +592,7 @@ if __name__=="__main__":
                'furnitures':  [furnitures, multi_words_furnitures]} #[['elliptical_machine'],[]]}
     detect(args, mode_dict)    
     for i in os.listdir(os.path.join(save_dir,'all_cropped_seg_rgb_'+suffix)):
-        if 'png' not in i: continue
+        if not i.endswith('.png'): continue
         response=ask_furniture_or_object(os.path.join(save_dir,'input.png'), os.path.join(save_dir,'all_cropped_seg_rgb_'+suffix,i), args.scene_category)
         
         img=Image.open(os.path.join(save_dir,'all_cropped_seg_rgb_'+suffix,i))
@@ -648,7 +648,7 @@ if __name__=="__main__":
         blank=np.zeros((H,W))
         kernel = np.ones((args.kernel_size, args.kernel_size), np.uint8) 
         for obj_seg_file in os.listdir(os.path.join(save_dir,'small_objects_seg_'+suffix)):
-            if 'png' not in obj_seg_file: continue
+            if not obj_seg_file.endswith('.png'): continue
             obj_seg=cv2.imread(os.path.join(save_dir,'small_objects_seg_'+suffix, obj_seg_file), 0)
             img_dilation = cv2.dilate(obj_seg, kernel, iterations=1)
             blank += img_dilation
