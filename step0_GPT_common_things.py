@@ -40,6 +40,11 @@ def seed_everything(seed: int):
     
 seed_everything(SEED)
 
+def parse_object_list(reply: str):
+    """Robustly split a comma-separated GPT reply into cleaned object names."""
+    reply = reply.strip().rstrip('.').lower()
+    return [name.strip().rstrip('.') for name in reply.split(',') if name.strip()]
+
 api_key = os.getenv("OPENAI_API_KEY")
 
 client = OpenAI(api_key=api_key)
@@ -121,7 +126,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_furnitures(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=parse_object_list(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
@@ -136,7 +141,7 @@ if __name__=="__main__":
     count={}
     for i in range(10):
         reply=ask_scene_small_objects(args.scene_category).lower()
-        names=reply[:-1].split(', ')
+        names=parse_object_list(reply)
         print(i, '\n',reply, '\n',names, len(names))
         for n in names:
             if n not in count:
