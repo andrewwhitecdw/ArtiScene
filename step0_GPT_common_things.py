@@ -11,7 +11,7 @@ import PIL
 from PIL import Image
 import cv2
 import sys
-sys.path.insert(0, '/home/zg45/Inpaint-Anything')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lama_inpaint import inpaint_img_with_lama
 from utils import load_img_to_array, save_array_to_img
 from segment_anything import build_sam, SamPredictor 
