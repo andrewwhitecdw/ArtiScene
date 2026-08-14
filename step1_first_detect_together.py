@@ -474,9 +474,14 @@ def detect(args, mode_list):
 time1=time.time()-start1
 if __name__=="__main__": 
     start2=time.time()
+    def _str_to_bool(value):
+        if isinstance(value, bool):
+            return value
+        return value.lower() in ('true', '1', 't', 'yes', 'y')
+
     parser = argparse.ArgumentParser()
     parser.add_argument('--kernel_size', type=int, default=19)
-    parser.add_argument('--inpaint', type=bool, default=True)
+    parser.add_argument('--inpaint', type=_str_to_bool, default=True)
     parser.add_argument('--image_path', type=str, help='description for option1')
     parser.add_argument('--suffix', type=str, default='')
     parser.add_argument('--scene_category', type=str, default=None, help='Used to ask GPT about extra furnitures and small objects')
