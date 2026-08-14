@@ -381,7 +381,7 @@ def ask_furniture_or_object(base_image_path, base_crop_image_path, scene_categor
     
 def detect(args, mode_list):
     image=Image.open(args.image_path)
-    H,W=image.size
+    W,H=image.size
     save_dir=os.path.dirname(args.image_path)
     image_np=np.array(image)
     suffix=args.suffix
@@ -644,7 +644,7 @@ if __name__=="__main__":
 
     if args.inpaint:
         image=Image.open(args.image_path)
-        H,W=image.size
+        W,H=image.size
         blank=np.zeros((H,W))
         kernel = np.ones((args.kernel_size, args.kernel_size), np.uint8) 
         for obj_seg_file in os.listdir(os.path.join(save_dir,'small_objects_seg_'+suffix)):
